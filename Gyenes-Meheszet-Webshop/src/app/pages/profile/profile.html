@@ -1,0 +1,150 @@
+<div class="content">
+  <div class="header-section">
+    <div class="header-content">
+      <div class="header-name">
+        <mat-icon class="header-icon">person</mat-icon>
+          <p class="header-name-text">{{ user?.address?.full_name  || 'Felhasználó' }}</p>
+      </div>
+      <p class="header-email">{{ user?.email }}</p>
+    </div>
+    <button mat-button (click)="logout()"><mat-icon>logout</mat-icon> Kijelentkezés</button>
+  </div>
+
+  <div class="Information-section">
+    <div class="section-header">
+      <p class="Information-title">Profil Információk</p>
+      @if (!editMode) {
+        <button mat-button (click)="startEdit()" class="edit-button">
+          <mat-icon>edit</mat-icon> Adatok módosítása
+        </button>
+      }
+    </div>
+
+    @if (!editMode) {
+      <p class="Information-name"><mat-icon>person</mat-icon> Név:</p>
+      <p class="Information">{{ user?.address?.full_name  || 'Nincs elmentve' }}</p>
+
+      <p class="Information-name"><mat-icon>email</mat-icon> Email:</p>
+      <p class="Information">{{ user?.email || 'Nem sikerült betölteni'}}</p>
+
+      <p class="Information-name"><mat-icon>phone</mat-icon> Telefonszám:</p>
+      <p class="Information">{{ user?.address?.phone_number  || 'Nincs elmentve' }}</p>
+
+      <p class="Information-name"><mat-icon>flag</mat-icon> Ország:</p>
+      <p class="Information">{{ user?.address?.country  || 'Nincs elmentve' }}</p>
+
+      <p class="Information-name"><mat-icon>location_on</mat-icon> Település:</p>
+      <p class="Information">{{ user?.address?.city  || 'Nincs elmentve' }}</p>
+
+      <p class="Information-name"><mat-icon>markunread</mat-icon> Irányítószám:</p>
+      <p class="Information">{{ user?.address?.postal_code  || 'Nincs elmentve' }}</p>
+
+      <p class="Information-name"><mat-icon>home</mat-icon> Utca:</p>
+      <p class="Information">{{ user?.address?.street  || 'Nincs elmentve' }}</p>
+
+      <p class="Information-name"><mat-icon>home</mat-icon> Házszám:</p>
+      <p class="Information">{{ user?.address?.house_number  || 'Nincs elmentve' }}</p>
+
+      <p class="Information-name"><mat-icon>home</mat-icon> Lépcsőház, ajtó:</p>
+      <p class="Information">{{ user?.address?.floor_door  || 'Nincs elmentve' }}</p>
+
+    } @else if (editMode && updatedAddress) {
+      <div class="edit-form" [formGroup]="AdddressForm">
+        <mat-form-field appearance="outline">
+          <mat-label>Név</mat-label>
+          <input matInput placeholder="Név" formControlName="full_name">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Telefonszám</mat-label>
+          <input matInput placeholder="Telefonszám" formControlName="phone_number">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Ország</mat-label>
+          <input matInput placeholder="Ország" formControlName="country">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Település</mat-label>
+          <input matInput placeholder="Település" formControlName="city">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Irányítószám</mat-label>
+          <input matInput placeholder="Irányítószám" formControlName="postal_code">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Utca</mat-label>
+          <input matInput placeholder="Utca" formControlName="street">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Házszám</mat-label>
+          <input matInput placeholder="Házszám" formControlName="house_number">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Lépcsőház, ajtó</mat-label>
+          <input matInput placeholder="Lépcsőház, ajtó" formControlName="floor_door">
+        </mat-form-field>
+
+        <div class="form-buttons">
+          <button mat-button (click)="saveAddress()" class="save-button">
+            <mat-icon>save</mat-icon> Mentés
+          </button>
+          <button mat-button (click)="cancelEdit()" class="cancel-button">
+            <mat-icon>cancel</mat-icon> Mégse
+          </button>
+        </div>
+      </div>
+    }
+  </div>
+
+  <h2>Korábbi rendelések</h2>
+
+  @if(orders.length > 0) {
+    <div class="orders-section">
+      <div class="section-header">
+        <p class="Information-title">Korábbi rendelések</p>
+      </div>
+      <div class="orders-table-wrapper">
+        <table class="orders-table">
+          <thead>
+            <tr>
+              <th>Rendelés azonosító</th>
+              <th>Dátum</th>
+              <th>Összeg</th>
+              <th>Státusz</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for(order of orders; track order.id){
+              <tr>
+                <td>{{order.id}}</td>
+                <td>{{order.order_date | date:'yyyy.MM.dd HH:mm'}}</td>
+                <td>{{order.total | numberSpacer}} Ft</td>
+                <td>{{order.status}}</td>
+              </tr>
+              <tr class="order-items-row">
+                <td colspan="4">
+                  <div class="order-items-label">Termékek:</div>
+                  <ul class="order-items-list">
+                    @for(item of order.items; track item.product_id){
+                      <li>{{ item.product_name }} x {{ item.quantity }} ({{ item.unit_price_at_order | numberSpacer}} Ft)</li>
+                    }
+                  </ul>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  } @else {
+    <div class="orders-section empty-state">
+      <p>Korábbi rendelés nem található.</p>
+    </div>
+  }
+</div>

@@ -1,0 +1,144 @@
+@use '../../../styles.scss' as styles;
+
+.banner {
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    text-align: left;
+    color: styles.$text-color;
+
+    margin: 0;
+    height: 400px;
+    padding: 0 25%;
+    background-color: black;
+    line-height: 1.2;
+
+    button {
+        background-color: styles.$primary-color;
+        border-radius: 10px;
+        max-width: 200px;
+        height: 65px;
+        margin-top: 20px;
+
+        mat-icon {
+            order: 2;
+            margin-left: 6px;
+        }
+
+        &:hover {
+            background-color: styles.$hover-bg-color;
+        }
+    }
+
+    @media (max-width: 1000px) {
+        padding: 0;
+        text-align: center;
+        align-items: center;
+    }
+}
+
+.featured-products {
+    max-width: 1280px;
+    margin: 10px auto;
+    padding: 0 1.5rem;
+
+    text-align: center;
+    padding-top: 80px;
+
+
+    .lower-text {
+        color: styles.$secondary-text-color
+    }
+}
+
+.all-products {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+
+    margin-top: 30px;
+
+    a {
+        display: flex;
+        align-items: center;
+        text-decoration: none;
+        color: styles.$primary-color;
+
+        gap: 5px;
+
+        &:hover {
+            color: styles.$link-hover-color;
+        }
+    }
+}
+
+.featured-cards {
+    display: flex;
+    flex-flow: row wrap;
+    gap: 1rem;
+
+    app-product-card {
+        flex: 0 1 calc(25% - 1rem);
+
+        @media (max-width: 1024px) {
+            flex: 0 1 calc(50% - 1rem);
+        }
+
+        @media (max-width: 600px) {
+            flex: 0 1 calc(100% - 1rem);
+        }
+    }
+}
+
+.contact {
+    height: 300px;
+    margin-top: 80px;
+    padding: 50px 20%;
+    background-color: styles.$card-surface-color;
+
+    display: flex;
+    flex-direction: row;
+
+    .left-text,
+    .right-img {
+        flex: 1;
+    }
+
+    .right-img {
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+    }
+
+    p {
+        color: styles.$secondary-text-color;
+    }
+
+    button {
+        background-color: styles.$primary-color;
+        border-radius: 10px;
+
+        &:hover {
+            background-color: styles.$hover-bg-color;
+        }
+    }
+
+    @media (max-width: 1000px) {
+        flex-direction: column;
+
+        .left-text {
+            width: 100%;
+            flex: none;
+        }
+
+        .right-img {
+            display: none;
+        }
+    }
+}
+
+.contact-title {
+    line-height: normal;
+}

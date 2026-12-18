@@ -1,0 +1,55 @@
+<div class="page-container">
+    <div class="banner">
+        <h1>Házi természetes mézek és méhészeti termékek</h1>
+        <p class="lower-text">
+            Fedezze fel a prémium minőségű méhészeti cikkeinket és természetes
+            mézkínálatunkat egyenesen a saját méhészetünkből.
+        </p>
+
+        <button matButton="filled" [routerLink]="['/products']">
+            Kínálat megtekintése
+            <mat-icon class="icon-right" fontIcon="arrow_forward"></mat-icon>
+        </button>
+    </div>
+
+    <div class="container">
+        <div class="featured-products">
+            <h1>Kiemelt kínálatunk</h1>
+            <p>Fedezze fel a kézzel válogatott kiemelt kínálatunkat</p>
+            <div class="featured-cards">
+                @for(product of products; track product.id){
+                <app-product-card [product]="product"></app-product-card>
+                }
+            </div>
+        </div>
+        <div class="all-products">
+            <a [routerLink]="['/products']">
+                Összes termék
+                <mat-icon class="icon-right" fontIcon="arrow_forward"></mat-icon>
+            </a>
+        </div>
+        <div class="contact">
+            <div class="left-text">
+                <h1 class="contact-title">Miért válassz minket?</h1>
+                <p>
+                    Minden termékünk gondos odafigyeléssel, hagyományos eljárásokkal készül.
+                </p>
+                <p>
+                    Méheinket vegyszermentes területeken tartjuk, így termékeink tiszták, adalékoktól mentesek,
+                    így 100%-ban természetes alapanyagokból dolgozunk.
+                </p>
+                <p>
+                    Fontos számunkra a méhek védelme és a természet megőrzése – felelősen, környezettudatosan dolgozunk.
+                </p>
+                <p>
+                    Több évtizedes tapasztalattal és számos elégedett vásárlóval büszkélkedhetünk.
+                </p>
+                <button matButton="filled" [routerLink]="['/contact']"> Kapcsolatfelvétel </button>
+            </div>
+            <div class="right-img">
+                <img src="assets/images/noPicture.png" alt="">
+            </div>
+        </div>
+    </div>
+
+</div>
